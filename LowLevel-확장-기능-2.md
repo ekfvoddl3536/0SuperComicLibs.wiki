@@ -34,8 +34,8 @@ npd.Dispose();
 ```csharp
 using SuperComicLib.Collection;
 using System;
-
 ...
+// 크기 10의 int 배열을 초기화 합니다.
 NativeSecureArray<int> array = new NativeSecureArray<int>(10);
 do
 {

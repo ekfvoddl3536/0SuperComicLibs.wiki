@@ -89,7 +89,6 @@ static class Program
   
   
 `NativeClass`를 이용해 `NativeSecureArray._lpaddr` 주소를 복사해 보안 규칙을 강제로 변경할 수 있습니다.  
-즉, 100% 안전하다고 보장할 수는 없다는 것입니다.  
 
 **unmanaged 타입만 지원합니다**  
 ```csharp

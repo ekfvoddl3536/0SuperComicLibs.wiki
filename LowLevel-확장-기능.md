@@ -52,6 +52,7 @@ static class Program
         NativeHeapMgr mgr = new NativeHeapMgr(1024);
         mgr.WriteValue(16, new CustomType { Value1 = 20 });
         var temp = mgr.ReadValue<CustomType>(16);
+        mgr.Dispose();
     }
 }
 ```
@@ -74,35 +75,9 @@ static class Program
         // GC를 호출할 때 '작은 개체 압축'옵션을 true로 하면 Fatal 오류가 발생합니다.
         // GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, true, true);
         var temp = mgr.ReadAddrs<CustomType>(0);
+        mgr.Dispose();
     }
 }
 ```  
 
-  **이 클래스는 상속될 수 없습니다.**
-## `SuperComicLib.Collection` 네임스페이스
-### `NativeSecureArray<T>` 클래스
-이 클래스는 치트엔진과 같은 프로그램이 쉽게 데이터를 읽는 것을 방지해줍니다.  
-정적 배열 형식이며, 생성자에서 초기 사이즈를 결정한 이후 변경할 수 없습니다.  
-
-인덱서로 접근할 때 잠시 읽을 영역만큼의 보안 규칙을 변경합니다.  
-이 짧은 시간동안에는 데이터가 노출되지만, 상시 노출되어있는 배열보다는 훨씬 더 안전합니다.  
-  
-  
-`NativeClass`를 이용해 `NativeSecureArray._lpaddr` 주소를 복사해 보안 규칙을 강제로 변경할 수 있습니다.  
-
-**unmanaged 타입만 지원합니다**  
-```csharp
-using SuperComicLib.Collection;
-using System;
-
-...
-NativeSecureArray<int> array = new NativeSecureArray<int>(1);
-do
-{
-    array[0] += 10;
-    Console.WriteLine(array[0]);
-}
-while (Console.ReadKey().Key != ConsoleKey.Escape);
-...
-```
-**이 클래스는 상속될 수 없습니다.**
+  **이 클래스는 상속될 수 없습니다.**  

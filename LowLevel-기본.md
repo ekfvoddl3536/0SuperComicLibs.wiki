@@ -26,7 +26,7 @@
   
 | 함수명 | 반환 | 인수 | 비고 |
 | :------: | :------: | :------: | :------ |
-| Default | `T` | `void*` | 파생 클래스가 정의하는 기본 행동입니다 |
+| Default | `T` | `void*` |  |
 | GetAddr | `IntPtr` | `ref T` | 고정되지 않은 주소를 가져옵니다 |
 | GetPinnedPtr |  | `ref T`, `Action<IntPtr>` | 고정된 주소를 가져옵니다 |
 

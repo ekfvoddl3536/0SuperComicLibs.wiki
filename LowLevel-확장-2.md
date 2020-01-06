@@ -41,7 +41,7 @@ npd.Dispose();
 | 생성자 |  | `T[]` |  |
 | GetEnumerator | `IEnumerator<T>` |  |  |
 | ToArray | `T[]` |  |  |
-| CopyTo |  | `NativeSecureArray<T>` | 내부 배열 값을 대상 배열에 복사합니다 |
+| CopyTo |  | `N.S.A<T>` | 내부 배열 값을 대상 배열에 복사합니다 |
 | get_Length | `int` |  | 내부 배열의 크기를 가져옵니다 |
 | get_LongLength | `long` |  | 내부 배열의 크기를 가져옵니다 |
 | get_Item | `T` | `int` | `idx` 위치에 있는 값을 읽습니다 |

@@ -5,6 +5,25 @@
 이 외 고급 사용자를 위해 포인터 작업등을 지원합니다.  
   
   수정된 데이터는 `ToArray` 함수로 가져와 원본 메모리에 다시 써야 적용됩니다.  
+
+| 함수명 | 반환 | 인수 | 비고 |
+| :-: | :-: | :- | :- |
+| 생성자 |  | `byte[]` |  |
+| get_Length | `int` |  | 내부 바이트 배열의 길이를 가져옵니다 |
+| get_This | `IntPtr` |  | 내부 바이트 배열에 기록된 this 포인터 주소를 가져옵니다 |
+| get_Blank | `IntPtr` |  | 내부 바이트 배열의 마지막 `IntPtr.Size`크기에 기록된 주소를 가져옵니다 |
+| get_Item | `ref byte` | `int` | 내부 바이트 배열의 `idx`위치를 `ref` 참조 반환 합니다. |
+| ToArray | `byte[]` | `bool = false` | 전체 내부 바이트 배열을 반환합니다 |
+| FixedPointer |  | `UnsafePointerAction<byte>` | 내부 바이트 배열의 포인터를 만듭니다 |
+| ReadBytes | `byte[]` | `int`, `int` | `idx`부터 `count`만큼 읽고 반환합니다 |
+| WriteBytes |  | `int`, `byte[]` | `bytes`의 값을 씁니다 |
+| Read | `T` | `<T> : struct`, `int` | `T`형식으로 데이터를 읽습니다 |
+| Cast | `T` | `<T> : class`, `int` | `IntPtr.Size`만큼 읽고, `T`로 캐스팅합니다 |
+| Write |  | `<T> : struct`, `T`, `int` | 값 `T`를 `idx`위치부터 씁니다 |
+| Write |  | `<T> : struct`, `ref T`, `int` |  |
+| Dispose |  |  |  |
+
+
 ```csharp
 ...
 using SuperComicLib.LowLevel;
@@ -33,6 +52,29 @@ static class Program
 ## `NativeHeapMgr` 클래스
 새 가상 메모리를 할당하고, 사용자가 직접 관리합니다.  
 이 영역에 참조를 기록하는 것은 매우 위험하므로 가급적 `unsafe struct`타입만 저장하시길 바랍니다.  
+  
+
+| 함수명 | 반환 | 인수 | 비고 |
+| :-: | :-: | :- | :- |
+| 생성자 |  | `int` |  |
+| 생성자 |  | `long` |  |
+| get_Size | `int` |  | 할당된 초기 크기를 `Int32`로 반환합니다 |
+| get_LongSize | `long` |  | 할당된 초기 크기를 `Int64`로 반환합니다 |
+| ReadValue | `T` | `<T> : unmanaged`, `int` | `offset`부터 데이터를 읽습니다 |
+| WriteValue | `T` | `<T> : unmanaged`, `int`, `T` | `offset`위치에 데이터를 씁니다 |
+| ReadAddrs | `T` | `<T> : class`, `int` | `offset`위치에 기록된 주소를 읽어 `T`로 캐스팅 합니다 |
+| WriteAddrs |  | `int`, `object` | `offset`위치에 `value`의 참조 주소를 씁니다 |
+| SetBlock |  | `int`, `byte[]` | `offset`위치에 `datas`를 씁니다 |
+| ReadBlock | `byte[]` | `int`, `int` | 내부 메모리 데이터를 읽습니다 |
+| Free |  | `int`, `int` | 내부 메모리 데이터를 `null`로 만듭니다 |
+| get_Item | `byte*` | `int` | 내부 포인터를 `byte*`(으)로 캐스팅합니다 |
+| MemoryBlock | `byte*` |  | 내부 포인터를 `byte*`(으)로 캐스팅합니다 |
+| AsPointer | `T*` | `<T> : unmanaged` | 내부 포인터를 `T*`(으)로 캐스팅합니다 |
+| AsPointer | `T*` | `<T> : unmanaged`, `int` |  |
+| ToIntPtr | `IntPtr` |  | 내부 포인터 값을 `IntPtr`(으)로 읽습니다 |
+| Protect | `P.S.H.R` |  | 내부 메모리에 액세스하는 행위 자체를 방어합니다 |
+| Readonly | `R.N.S.H.R` |  | 내부 메모리를 읽기 전용으로 만듭니다 |
+| Dispose |  |  |  |
 
 #### 예제 1
 ```csharp

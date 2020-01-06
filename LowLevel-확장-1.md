@@ -23,7 +23,7 @@
 | Write |  | `<T> : struct`, `ref T`, `int` |  |
 | Dispose |  |  |  |
 
-
+### 예제
 ```csharp
 ...
 using SuperComicLib.LowLevel;
@@ -51,7 +51,7 @@ static class Program
 **이 클래스는 상속될 수 없습니다.**
 ## `NativeHeapMgr` 클래스
 새 가상 메모리를 할당하고, 사용자가 직접 관리합니다.  
-이 영역에 참조를 기록하는 것은 매우 위험하므로 가급적 `unsafe struct`타입만 저장하시길 바랍니다.  
+이 영역에 참조를 기록하는 것은 매우 위험하므로 가급적 `unmanaged`타입만 저장하시길 바랍니다.  
   
 
 | 함수명 | 반환 | 인수 | 비고 |

@@ -41,6 +41,9 @@ static class Program
         /*
         CustomType1이 class 인 경우, 디버거가 여기서부터 더 이상 temp를 읽을 수 없게 됩니다. 
         하지만, temp가 삭제된 것은 아니므로 문제없이 계속 사용하실 수 있습니다.
+
+        ---- 2020. 01. 24 추가 ----
+        초반 IntPtr.Size 만큼 쓰지 않고, 필드 데이터만 기록하면 디버거가 정상적으로 temp를 읽습니다
         */
         int x = temp.value; // 디버거로 확인
         System.Console.Write(temp.value);

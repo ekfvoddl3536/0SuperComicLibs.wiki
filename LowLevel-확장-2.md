@@ -1,5 +1,5 @@
-# Windows
 ## `NativeProtectData<T>` 클래스
+**윈도우 전용**  
 `NativeSecureArray<T>`에서 아이디어를 얻었습니다, 이 클래스는 `T`크기 만큼만 보호해주며 보호된 영역에 `T`의 데이터가 저장됩니다.    
 `T`는 `unmanaged`입니다.  
 
@@ -28,6 +28,7 @@ npd.Dispose();
   
 ## `SuperComicLib.Collection` 네임스페이스
 ### `NativeSecureArray<T>` 클래스
+**윈도우 전용**  
 이 클래스는 치트엔진과 같은 프로그램이 쉽게 데이터를 읽는 것을 방지해줍니다.  
 정적 배열 형식이며, 생성자에서 초기 사이즈를 결정한 이후 변경할 수 없습니다.  
   

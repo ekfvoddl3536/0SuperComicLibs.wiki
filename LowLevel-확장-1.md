@@ -18,6 +18,7 @@
 | ReadBytes | `byte[]` | `int`, `int` | `idx`부터 `count`만큼 읽고 반환합니다 |
 | WriteBytes |  | `int`, `byte[]` | `bytes`의 값을 씁니다 |
 | Read | `T` | `<T> : struct`, `int` | `T`형식으로 데이터를 읽습니다 |
+| Ref | `ref T` | `<T> : unmanaged`, `int` | `unmanaged T`형식으로 데이터를 읽고, ref 형식으로 반환합니다 |
 | Cast | `T` | `<T> : class`, `int` | `IntPtr.Size`만큼 읽고, `T`로 캐스팅합니다 |
 | Write |  | `<T> : struct`, `T`, `int` | 값 `T`를 `idx`위치부터 씁니다 |
 | Write |  | `<T> : struct`, `ref T`, `int` |  |

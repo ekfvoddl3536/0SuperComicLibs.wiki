@@ -63,8 +63,8 @@ static class Program
 | :-: | :-: | :- | :- |
 | 생성자 |  | `int` |  |
 | 생성자 |  | `long` |  |
-| get_Size | `int` |  | 할당된 초기 크기를 `Int32`로 반환합니다 |
-| get_LongSize | `long` |  | 할당된 초기 크기를 `Int64`로 반환합니다 |
+| get_Size | `int` |  | 할당된 크기를 `Int32`로 반환합니다 |
+| get_LongSize | `long` |  | 할당된 크기를 `Int64`로 반환합니다 |
 | ReadValue | `T` | `<T> : unmanaged`, `int` | `offset`부터 데이터를 읽습니다 |
 | WriteValue | `T` | `<T> : unmanaged`, `int`, `T` | `offset`위치에 데이터를 씁니다 |
 | ReadAddrs | `T` | `<T> : class`, `int` | `offset`위치에 기록된 주소를 읽어 `T`로 캐스팅 합니다 |

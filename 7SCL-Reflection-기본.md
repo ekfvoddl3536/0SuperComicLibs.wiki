@@ -19,7 +19,7 @@ MethodBody의 IL코드를 읽습니다
 | 함수명 | 인수 |
 | :--: | :-- |
 | WriteIL | `ILGenerator`, `int`, `bool` |
-| ModifyDefault | `ILGenerator`, `ILBuffer`, `List<ILBuffer>`, `ref Label`, `ref int`, `ref bool`, `bool`, `int` |
+| ModifyDefault | `ILGenerator`, `ILBuffer`, `List<ILBuffer>`, `Label&`, `int&`, `bool&`, `bool`, `int` |
 | FixupILCode | `ILBuffer`, `OpCode`, `int`, `bool` |
 | ForEach | `ILGenerator`, `Action<ILBuffer>` |
 | EmitCode | `ILGenerator`, `IReadOnlyList<ILBuffer>` | 

@@ -20,19 +20,26 @@ Patch 종류를 결정합니다.
 
 ## 속성 (Attribute)
 ### `Prepare`
-이 함수는 어셈블리가 로딩될 때 호출되어야 함을 나타냅니다.  
+이 함수는 로딩될 때 호출되어야 함을 나타냅니다.  
 
-| 시그니처 | 대리자 형식 | 비고 |
-| :--: | :--: | :-- |
-| `void ()` | `Action` | 반환과 인수가 없음 |
-| `T ()` | `Func<T>` | 반환은 무시하므로 상관없음 |
+| 시그니처 | 비고 |
+| :--: | :-- |
+| `void ()` | 반환과 인수가 없음 |
+| `T ()` | 반환은 무시하므로 상관없음 |
+
+### `RegisterPatchMethod`
+이 함수는 동적으로 대상 메서드가 지정되어야 함을 나타냅니다.  
+
+| 시그니처 | 비고 |
+| :--: | :-- |
+| `TargetMethodInfo ()` | 반환은 `TargetMethodInfo`이며, 인수는 없습니다 |
 
 ### `PatchFinalize`
 이 함수는 모든 Patch가 끝난 후 호출되어야 함을 나타냅니다.  
 
-| 시그니처 | 대리자 형식 | 비고 |
-| :--: | :--: | :-- |
-| `void ()` | `Action` | 반환과 인수가 없음 | 
+| 시그니처 | 비고 |
+| :--: | :-- |
+| `void ()` | 반환과 인수가 없음 | 
 
 ### `TargetMethod`
 이 함수는 어떤 대상을 패치해야 한다는 것을 나타냅니다.  
@@ -40,6 +47,7 @@ Patch 종류를 결정합니다.
 
 ## 델리게이트 (Delegate)
 * `void PrepareMethodExample()`
+* `TargetMethodInfo RegisterPatchMethodExample()`
 * `void ILOnlyPatcherExample(ILGenerator, MethodBase, int, bool, bool)`
 
 

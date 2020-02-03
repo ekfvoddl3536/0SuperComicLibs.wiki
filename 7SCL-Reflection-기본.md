@@ -65,7 +65,7 @@ MethodBody의 IL코드를 읽습니다
 | 생성자 |  | `ExceptionBlockType`, `Type` |  |
 | 생성자 |  | `ExceptionBlockType` |  |
 | get_IsValid | `bool` |  | 이 예외처리 블록의 종류가 유효한 경우 true 입니다 |
-| Equals | `bool` |  | 항상 false를 반환합니다 |
+| Equals | `bool` |  | 사용되지 않음, 항상 기본값을 반환합니다 |
 | operator == | `bool` | `ExceptionBlockInfo`, `ExceptionBlockInfo` |  |
 | operator != | `bool` | `ExceptionBlockInfo`, `ExceptionBlockInfo` |  |
 

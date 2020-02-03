@@ -46,15 +46,26 @@ Patch 종류를 결정합니다.
 ## 구조체 (Struct)
 ### `PublicPathInfo`
 
-| 함수명 | 반환 | 인수 | 비고 |
-| :--: | :--: | :-- | :-- |
-| Add |  | `MethodBase`, `MethodInfo`, `PatchMode` | 새 패치를 추가합니다 |
-| PatchAll | `List<DynamicMethod>` |  | 예약된 모드 패치를 진행합니다 |
-| Dispose |  |  |  |
-| Equals | `bool` | `object` | 사용되지 않음, 항상 기본값을 반환합니다 |
-| GetHashCode | `int` |  | 사용되지 않음, 항상 기본값을 반환합니다 |
-| operator == | `bool` | `PublicPatchInfo`, `PublicPatchInfo` | 사용되지 않음, 항상 기본값을 반환합니다 |
-| operator != | `bool` | `PublicPatchInfo`, `PublicPatchInfo` | 사용되지 않음, 항상 기본값을 반환합니다 |
+| 함수명 | 반환 | 인수 |
+| :--: | :--: | :-- |
+| Add |  | `MethodBase`, `MethodInfo`, `PatchMode` |
+| PatchAll | `List<DynamicMethod>` |  |
+| Dispose |  |  |
+| Equals | `bool` | `object` |
+| GetHashCode | `int` |  |
+| operator == | `bool` | `PublicPatchInfo`, `PublicPatchInfo` |
+| operator != | `bool` | `PublicPatchInfo`, `PublicPatchInfo` |
+  
+| 함수명 | 비고 |
+| :--: | :-- |
+| Add | 새 패치를 예약합니다 |
+| PatchAll | 예약된 모든 패치를 진행합니다 |
+| Dispose | 사용된 리소스를 모두 해제합니다 |
+| Equals | 사용되지 않음, 기본값을 반환합니다 |
+| GetHashCode | 사용되지 않음, 기본값을 반환합니다 |
+| operator == | 사용되지 않음, 기본값을 반환합니다 |
+| operator != | 사용되지 않음, 기본값을 반환합니다 |
+
 
 ## `MethodPatch` 정적 클래스
 함수를 패치합니다.  
@@ -63,3 +74,4 @@ Patch 종류를 결정합니다.
 | :--: | :--: | :-- | :-- |
 | Load | `PublicPathInfo` | `Type[]` | 지정한 타입으로 부터 로딩을 시도합니다 |
 | Load | `PublicPathInfo` | `Assembly` | 지정한 Assembly의 Type[]을 읽고 로딩을 시도합니다 |
+| Empty | `PublicPathInfo` |  | 빈 PublicPathcInfo 를 반환합니다, 패치는 수동으로 추가해야합니다 |

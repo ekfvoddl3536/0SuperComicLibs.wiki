@@ -18,21 +18,6 @@ Patch 종류를 결정합니다.
 | Replace | `Re` |  |
 | ILOnly | `_L` | 예) `Pr_L` |
 
-## 구조체 (Struct)
-### `TargetMethodInfo`
-런타임때 지정하는 패치 대상 메서드의 정보입니다.  
-
-| 필드명 | 타입 |
-| :--: | :--: |
-| oldMethod | `MethodBase` |
-| newMethod | `MethodInfo` |
-| mode | `PatchMode` |
-
-| 함수명 | 인수 | 비고 |
-| :--: | :-- | :-- |
-| 생성자 | `MethodBase`, `MethodInfo`, `PatchMode` |  |
-| 생성자 | `MethodBase`, `MethodInfo` | 기본값 `PatchMode.Replace`가 사용됩니다 |
-
 ## 속성 (Attribute)
 ### `Prepare`
 이 함수는 어셈블리가 로딩될 때 호출되어야 함을 나타냅니다.  
@@ -49,28 +34,32 @@ Patch 종류를 결정합니다.
 | :--: | :--: | :-- |
 | `void ()` | `Action` | 반환과 인수가 없음 | 
 
-### `RegisterPatchMethod`
-이 함수는 패치 대상 함수를 런타임때 수동으로 지정해야 함을 나타냅니다.  
-
-| 시그니처 | 대리자 형식 | 비고 |
-| :--: | :--: | :-- |
-| `TargetMethodInfo ()` | `Func<TargetMethodInfo>` | 반환 타입은 `TargetMethodInfo`임 | 
-
 ### `TargetMethod`
 이 함수는 어떤 대상을 패치해야 한다는 것을 나타냅니다.  
   
-| 시그니처 | 지원됨 | 비고 |
-| :-- | :-- | :-- |
-| `void (...)` | `Pr`, `Ps` |  |
-| `bool (...)` | `Pr` | `false`가 반환되면 원래 함수 실행을 건너뜁니다 |
-| `<same original>` | `Re` |  |
-| `void (ILGenerator, MethodBase, int, bool, bool)` | `Pr_L`, `Ps_L`, `Re_L` | ILOnly 전용 |
 
-
-## 델리게이트
+## 델리게이트 (Delegate)
 * `void PrepareMethodExample()`
-* `TargetMethodInfo RegisterPatchMethodExample()`
 * `void ILOnlyPatcherExample(ILGenerator, MethodBase, int, bool, bool)`
-## 클래스
-### `MethodPatch`
-함수를 패치합니다
+
+
+## 구조체 (Struct)
+### `PublicPathInfo`
+
+| 함수명 | 반환 | 인수 | 비고 |
+| :--: | :--: | :-- | :-- |
+| Add |  | `MethodBase`, `MethodInfo`, `PatchMode` | 새 패치를 추가합니다 |
+| PatchAll | `List<DynamicMethod>` |  | 예약된 모드 패치를 진행합니다 |
+| Dispose |  |  |  |
+| Equals | `bool` | `object` | 사용되지 않음, 항상 기본값을 반환합니다 |
+| GetHashCode | `int` |  | 사용되지 않음, 항상 기본값을 반환합니다 |
+| operator == | `bool` | `PublicPatchInfo`, `PublicPatchInfo` | 사용되지 않음, 항상 기본값을 반환합니다 |
+| operator != | `bool` | `PublicPatchInfo`, `PublicPatchInfo` | 사용되지 않음, 항상 기본값을 반환합니다 |
+
+## `MethodPatch` 정적 클래스
+함수를 패치합니다.  
+
+| 함수명 | 반환 | 인수 | 비고 |
+| :--: | :--: | :-- | :-- |
+| Load | `PublicPathInfo` | `Type[]` | 지정한 타입으로 부터 로딩을 시도합니다 |
+| Load | `PublicPathInfo` | `Assembly` | 지정한 Assembly의 Type[]을 읽고 로딩을 시도합니다 |

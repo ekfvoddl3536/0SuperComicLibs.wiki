@@ -1,4 +1,4 @@
-# `SuperComicLib.Reflection.Patch` 네임스페이스
+## `SuperComicLib.Reflection.Patch` 네임스페이스
 ## 열거형 (Enum)
 ### `PatchMode`
 Patch 종류를 결정합니다.    

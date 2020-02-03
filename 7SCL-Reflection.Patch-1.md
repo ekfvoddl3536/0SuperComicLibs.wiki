@@ -24,13 +24,14 @@ Patch 종류를 결정합니다.
 
 | 필드명 | 타입 |
 | :--: | :--: |
-| method | `MethodBase` |
+| oldMethod | `MethodBase` |
+| newMethod | `MethodInfo` |
 | mode | `PatchMode` |
 
 | 함수명 | 인수 | 비고 |
 | :--: | :-- | :-- |
-| 생성자 | `MethodBase`, `PatchMode` |  |
-| 생성자 | `MethodBase` | 기본값 `PatchMode.Replace`가 사용됩니다 |
+| 생성자 | `MethodBase`, `MethodInfo`, `PatchMode` |  |
+| 생성자 | `MethodBase`, `MethodInfo` | 기본값 `PatchMode.Replace`가 사용됩니다 |
 
 ## 속성 (Attribute)
 ### `Prepare`

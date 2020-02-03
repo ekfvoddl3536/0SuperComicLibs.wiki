@@ -4,4 +4,5 @@
 * [확장 1](https://github.com/ekfvoddl3536/0SuperComicLibs/wiki/LowLevel-%ED%99%95%EC%9E%A5-1)
 * [확장 2](https://github.com/ekfvoddl3536/0SuperComicLibs/wiki/LowLevel-%ED%99%95%EC%9E%A5-2)
 # 7..Reflection
-* 기본
+* [기본](https://github.com/ekfvoddl3536/0SuperComicLibs/wiki/7SCL-Reflection-%EA%B8%B0%EB%B3%B8)
+* 패치

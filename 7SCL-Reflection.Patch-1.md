@@ -48,7 +48,7 @@ Patch 종류를 결정합니다.
 ## 델리게이트 (Delegate)
 * `void PrepareMethodExample()`
 * `TargetMethodInfo RegisterPatchMethodExample()`
-* `void ILOnlyPatcherExample(ILGenerator, MethodBase, int, bool, bool)`
+* `void ILOnlyPatcherExample(ILGenerator, MethodBase, int, bool)`
 
 
 ## 구조체 (Struct)

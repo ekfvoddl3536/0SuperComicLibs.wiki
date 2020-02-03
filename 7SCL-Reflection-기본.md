@@ -25,4 +25,11 @@ MethodBody의 IL코드를 읽습니다
 | EmitCode | `ILGenerator`, `IReadOnlyList<ILBuffer>` | 
 | MarkExceptionBlock | `ILGenerator`, `ExceptionBlockInfo` |
 | Dispose | `bool` |
-| Dispose |  |
+| Dispose |  |  
+  
+| 함수명 | 비고 |
+| :-- | :-- |
+| WriteIL | 최종 코드를 만들고 ILGenerator에 씁니다 |
+| ModifyDefault | 기존 IL코드를 분석하고 편집합니다 |
+| FixupILCode | 기존 IL코드를 잘 작동하도록 고칩니다 |
+| ForEach | 내부 ILBuffer 배열을 읽으며, 적절한 위치에 DefineLabel 합니다 |

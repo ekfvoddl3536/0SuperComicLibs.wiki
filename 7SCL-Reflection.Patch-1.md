@@ -33,7 +33,7 @@ Patch 종류를 결정합니다.
 | 생성자 | `MethodBase` | 기본값 `PatchMode.Replace`가 사용됩니다 |
 
 ## 속성 (Attribute)
-### `Prepare` sealed 클래스
+### `Prepare`
 이 함수는 어셈블리가 로딩될 때 호출되어야 함을 나타냅니다.  
 
 | 시그니처 | 대리자 형식 | 비고 |
@@ -41,21 +41,21 @@ Patch 종류를 결정합니다.
 | `void ()` | `Action` | 반환과 인수가 없음 |
 | `T ()` | `Func<T>` | 반환은 무시하므로 상관없음 |
 
-### `PatchFinalize` sealed  클래스
+### `PatchFinalize`
 이 함수는 모든 Patch가 끝난 후 호출되어야 함을 나타냅니다.  
 
 | 시그니처 | 대리자 형식 | 비고 |
 | :--: | :--: | :-- |
 | `void ()` | `Action` | 반환과 인수가 없음 | 
 
-### `RegisterPatchMethod` sealed  클래스
+### `RegisterPatchMethod`
 이 함수는 패치 대상 함수를 런타임때 수동으로 지정해야 함을 나타냅니다.  
 
 | 시그니처 | 대리자 형식 | 비고 |
 | :--: | :--: | :-- |
 | `TargetMethodInfo ()` | `Func<TargetMethodInfo>` | 반환 타입은 `TargetMethodInfo`임 | 
 
-### `TargetMethod` sealed 클래스
+### `TargetMethod`
 이 함수는 어떤 대상을 패치해야 한다는 것을 나타냅니다.  
   
 | 시그니처 | 지원됨 | 비고 |
@@ -66,3 +66,10 @@ Patch 종류를 결정합니다.
 | `void (ILGenerator, MethodBase, int, bool, bool)` | `Pr_L`, `Ps_L`, `Re_L` | ILOnly 전용 |
 
 
+## 델리게이트
+* `void PrepareMethodExample()`
+* `TargetMethodInfo RegisterPatchMethodExample()`
+* `void ILOnlyPatcherExample(ILGenerator, MethodBase, int, bool, bool)`
+## 클래스
+### `MethodPatch`
+함수를 패치합니다

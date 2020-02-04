@@ -57,6 +57,8 @@ Patch 종류를 결정합니다.
 | 함수명 | 반환 | 인수 |
 | :--: | :--: | :-- |
 | Add |  | `MethodBase`, `MethodInfo`, `PatchMode` |
+| TryAdd |  | `MethodInfo` |
+| TryAdd |  | `Type[]` |
 | PatchAll | `List<DynamicMethod>` |  |
 | Dispose |  |  |
 | Equals | `bool` | `object` |
@@ -67,6 +69,7 @@ Patch 종류를 결정합니다.
 | 함수명 | 비고 |
 | :--: | :-- |
 | Add | 새 패치를 예약합니다 |
+| TryAdd | 새 패치를 예약합니다 |
 | PatchAll | 예약된 모든 패치를 진행합니다 |
 | Dispose | 사용된 리소스를 모두 해제합니다 |
 | Equals | 사용되지 않음, 기본값을 반환합니다 |

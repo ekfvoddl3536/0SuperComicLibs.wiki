@@ -10,13 +10,7 @@ Patch 종류를 결정합니다.
 | Postfix | `0x02` | 대상 함수가 실행된 후, 실행되어야 합니다 |
 | Replace | `0x03` | 대상 함수를 대체합니다, Prefix 및 Postfix에 영향을 줍니다 |
 | ILOnly | `0x04` | 다른 값과 함께 사용되어야 하며, 직접 IL코드를 작성해야합니다 |
-  
-| 이름 | 약식 표현 | 비고 |
-| :--: | :--: | :-- |
-| Prefix | `Pr` |  |
-| Postfix | `Ps` |  |
-| Replace | `Re` |  |
-| ILOnly | `_L` | 예) `Pr_L` |
+
 
 ## 속성 (Attribute)
 ### `Prepare`

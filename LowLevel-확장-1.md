@@ -10,8 +10,9 @@
 | :-: | :-: | :- | :- |
 | 생성자 |  | `byte[]` |  |
 | get_Length | `int` |  | 내부 바이트 배열의 길이를 가져옵니다 |
-| get_This | `IntPtr` |  | 내부 바이트 배열에 기록된 this 포인터 주소를 가져옵니다 |
-| get_Blank | `IntPtr` |  | 내부 바이트 배열의 마지막 `IntPtr.Size`크기에 기록된 주소를 가져옵니다 |
+| get_Syncblock | `IntPtr` |  | |
+| get_TypeHandle | `IntPtr` |  | |
+| get_Blank | `IntPtr` |  | |
 | get_Item | `byte&` | `int` | 내부 바이트 배열의 `idx`위치를 `ref` 참조 반환 합니다. |
 | ToArray | `byte[]` | `bool = false` | 전체 내부 바이트 배열을 반환합니다 |
 | FixedPointer |  | `UnsafePointerAction<byte>` | 내부 바이트 배열의 포인터를 만듭니다 |

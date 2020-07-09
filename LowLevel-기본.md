@@ -8,24 +8,49 @@
 * 오브젝트의 주소를 가져오기 (고정되지 않음)
 * 오브젝트의 주소를 고정하고 가져오기 (일시적으로 고정됨)
 * 클래스의 참조 포인터 값을 원본 타입으로 변환
-* 어떤 형식을 임의의 **공개된 다른 구조체 형식**[1]으로 복사
- 
-| 끝난 이름 | 의미 | 비고 |
-| :------: | :------: | :------ |
-| _s | Safe | 이 함수는 안전합니다 |
-| _c | Const | ref 을 사용하지 않으므로, 상수를 받을 수 있습니다 |
-| _cs | Const + Safe | |
-| Addrss | Addresses  | 배열 요소들의 주소를 차례대로 가져옵니다 |
-| Memcpyff | | cpblk 명령어를 사용하지 않습니다 |
-  
-  
+* 어떤 형식을 임의의 **공개된 다른 구조체 형식**[1]으로 복사  
+
+
 `[1]  외부 라이브러리가 접근할 수 있는 타입, 필드는 공개되어 있지 않아도 무관`    
+
+| 함수명 | 반환 | 인수 | 비고 |
+| :------: | :------: | :------ | :------ |
+| SizeOf | `uint` | `<T>` | `T`의 전체 크기를 계산합니다 |
+| SizeOf | `uint` | `Type` | 전체 크기를 계산합니다 |
+| SizeOf_s | `uint` | `Type` | 필드 크기를 계산합니다 |
+| GetMethodTable | `PubMethodTable` | `Type` | 메소드 테이블을 가져옵니다 |
+| Convert | `To` | `<From, To> : unmanaged`, `ref From` |  |
+| Convert | `To` | `<From, To> : unmanaged`, `From` | |
+| RefMemory | | `<T>`, `ref T`, `UnsafePointerAction<byte>` | 시작 필드 주소를 가져옵니다 |
+| ReadMemory | `byte[]` | `ref T` | 모든 필드 데이터를 읽습니다 |
+| ReadMemory | `byte[]` | `ref T`, `uint` | 지정된 위치부터 끝까지 필드 데이터를 읽습니다 |
+| ReadMemory | `byte[]` | `ref T`, `uint`, `uint` | 지정된 위치부터 `count`만큼 필드 데이터를 읽습니다 |
+| ReadMemoryEx| `UnsafeCLIMemoryData` | `ref T` | 메소드 테이블을 포함하여 모든 필드 데이터를 읽습니다 |
+| ReadMemory_s | `byte[]` | `ref T` | 기본 형식과 `string`형식에 대해서 더 안전한 읽기 방법입니다 |
+| WriteMemory | | `<T>`, `ref T`, `byte[]` | 새 데이터를 씁니다 |
+| WriteMemory | | `<T>`, `ref T`, `byte[]`, `int` | 새 데이터를 지정된 위치부터 씁니다 |
+| Memcpy | | `IntPtr`, `int`, `IntPtr`, `int`, `int` | 메모리를 복사합니다 |
+| Memcpy | | `void*`, `int`, `void*`, `int`, `int` |  |
+| Memcpyff | | `byte*`, `int`, `byte*`, `int`, `int` | 비표준 방법으로 메모리를 복사합니다 |
+| CompareTo | `int` | `<T> : struct`, `ref T`, `ref T` | 두 값을 부호를 고려하지 않고 비교합니다 |
+| CompareTo | `int` | `<T> : struct`, `T`, `T` |  |
+| CompareTo_Signed | `int` | `<T> : struct`, `ref T`, `ref T` | 두 값을 부호를 고려하여 비교합니다 |
+| CompareTo_Signed | `int` | `<T> : struct`, `T`, `T` |  |
+| MemoryCompareAuto | `int` | `<T>`, `ref T`, `ref T` | 모든 형식에 대해 메모리 비교를 수행합니다 |
+| MemoryCompareAuto | `int` | `<T>`, `T`, `T` | |
+| ReferenceCompare| `int` | `object`, `object` | 두 참조 형식의 주소 값을 비교합니다 |
+| ZeroMem | | `<T>`, `ref T` | 모든 필드 값을 0으로 설정합니다 |
+| Duplicate | `NativeInstance<T>` | `<T> : class`, `T` | 참조 형식을 안전하지 않은 방법으로 복제합니다 |
+| InitObj| `NativeInstance<T>` | `<T> : class` | 참조 형식을 안전하지 않은 방법으로 고정된 주소에 할당합니다 |
+| GetAddress | `IntPtr` | `object` | 주소를 읽습니다 (고정되지 않음) |
+| PinnedAddress | | `object`, `Action<IntPtr>` | 주소를 읽습니다 (고정됨) |
+
 ## `PointerMethods<T>` 추상 클래스
 `NativeClass<T>`와 `NativeStruct<T>`으로 파생되어 있습니다.  
 기본 행동을 정의하고 있습니다.  
   
 | 함수명 | 반환 | 인수 | 비고 |
-| :------: | :------: | :------: | :------ |
+| :------: | :------: | :------ | :------ |
 | Default | `T` | `void*` |  |
 | GetAddr | `IntPtr` | `ref T` | 고정되지 않은 주소를 가져옵니다 |
 | GetPinnedPtr |  | `ref T`, `Action<IntPtr>` | 고정된 주소를 가져옵니다 |
@@ -35,7 +60,7 @@
 `T`는 `class` 입니다.
 
 | 함수명 | 반환 | 인수 | 비고 |
-| :------: | :------: | :------: | :------ |
+| :------: | :------: | :------ | :------ |
 | Cast | `T` | `void*` | `T`(으)로 캐스팅합니다 |
 | Default | `T` | `void*` | `Cast<T>`를 호출합니다 |
 
@@ -45,7 +70,7 @@
 `T`는 `struct` 입니다.
 
 | 함수명 | 반환 | 인수 | 비고 |
-| :------: | :------: | :------: | :------ |
+| :------: | :------: | :------ | :------ |
 | Unbox | `T` | `object` | 사용되지 않습니다 |
 | Read | `T` | `void*` | 값을 읽습니다 |
 | Default | `T` | `void*` | `Read<T>`를 호출합니다 |

@@ -46,6 +46,9 @@ static class Program
 
         ---- 2020. 01. 24 추가 ----
         초반 IntPtr.Size 만큼 쓰지 않고, 필드 데이터만 기록하면 디버거가 정상적으로 temp를 읽습니다
+
+        ---- 2020. 07. 10 추가 ----
+        현재 #(2020. 01. 24) 문제는 해결되었습니다. 초반 IntPtr.Size 영역인 Method Table 포인터에 어떤 값도 새로 쓰지 않습니다
         */
         int x = temp.value; // 디버거로 확인
         System.Console.Write(temp.value);

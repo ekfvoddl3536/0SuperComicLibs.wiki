@@ -43,10 +43,12 @@
 | MemoryCompareAuto | `int` | `<T>`, `T`, `T` | |
 | ReferenceCompare| `int` | `object`, `object` | 두 참조 형식의 주소 값을 비교합니다 |
 | ZeroMem | | `<T>`, `ref T` | 모든 필드 값을 0으로 설정합니다 |
-| Duplicate | `NativeInstance<T>` | `<T> : class`, `T` | 참조 형식을 안전하지 않은 방법으로 복제합니다 |
-| InitObj| `NativeInstance<T>` | `<T> : class` | 참조 형식을 안전하지 않은 방법으로 고정된 주소에 할당합니다 |
+| Duplicate | `NativeInstance<T>` | `<T> : class`, `T` | 참조 형식을 수동 메모리 관리 상태로 복제합니다 |
+| InitObj| `NativeInstance<T>` | `<T> : class` | 참조 형식을 수동 메모리 관리 상태로 할당합니다 |
 | GetAddress | `IntPtr` | `object` | 주소를 읽습니다 (고정되지 않음) |
 | PinnedAddress | | `object`, `Action<IntPtr>` | 주소를 읽습니다 (고정됨) |
+| PinnedAddress | | `<T>`, `ref T`, `Action<IntPtr>` |  |
+| Copy | | `<TIn, TOut>`, `ref TIn`, `ref TOut` | src 객체의 필드 데이터를 dst 객체로 복사합니다 |
 
 ********
 ## `PointerMethods<T>` 추상 클래스

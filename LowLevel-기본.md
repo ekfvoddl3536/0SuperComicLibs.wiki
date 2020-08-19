@@ -47,15 +47,17 @@
 | GetAddress | `IntPtr` | `object` | 주소를 읽습니다 (고정되지 않음) |
 | PinnedAddress | | `object`, `Action<IntPtr>` | 주소를 읽습니다 (고정됨) |
 
+********
 ## `PointerMethods<T>` 추상 클래스
 `NativeClass<T>`와 `NativeStruct<T>`으로 파생되어 있습니다.  
 기본 행동을 정의하고 있습니다.  
   
 | 함수명 | 반환 | 인수 | 비고 |
 | :------: | :------: | :------ | :------ |
-| Default | `T` | `void*` |  |
-| GetAddr | `IntPtr` | `ref T` | 고정되지 않은 주소를 가져옵니다 |
-| GetPinnedPtr |  | `ref T`, `Action<IntPtr>` | 고정된 주소를 가져옵니다 |
+| Default | `T` | `void*` | 정의된 기본 행동을 합니다 |
+| RefMemory |  | `ref T`, `UnsafePointerAction` | 적절한 방법으로 필드 데이터를 가져옵니다 |
+| ~~GetAddr~~ | | | (삭제됨) |
+| ~~GetPinnedPtr~~ |  |  | (삭제됨) |
 
 ## `NativeClass<T>` 클래스
 참조 포인터 값을 `T`형식으로 캐스팅합니다.  
@@ -65,6 +67,7 @@
 | :------: | :------: | :------ | :------ |
 | Cast | `T` | `void*` | `T`(으)로 캐스팅합니다 |
 | Default | `T` | `void*` | `Cast<T>`를 호출합니다 |
+| RefMemory |  | `ref T`, `UnsafePointerAction` | 적절한 방법으로 필드 데이터를 가져옵니다 |
 
   **이 클래스는 상속될 수 없습니다.**  
 ## `NativeStruct<T>` 클래스
@@ -73,8 +76,8 @@
 
 | 함수명 | 반환 | 인수 | 비고 |
 | :------: | :------: | :------ | :------ |
-| Unbox | `T` | `object` | 사용되지 않습니다 |
 | Read | `T` | `void*` | 값을 읽습니다 |
 | Default | `T` | `void*` | `Read<T>`를 호출합니다 |
+| RefMemory |  | `ref T`, `UnsafePointerAction` | 적절한 방법으로 필드 데이터를 가져옵니다 |
 
   **이 클래스는 상속될 수 없습니다.**  

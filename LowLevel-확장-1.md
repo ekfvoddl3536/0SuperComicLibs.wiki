@@ -84,7 +84,8 @@ static class Program
 | `int` |  |
 | `long` |  |
 
-| 함수명 | 반환 | 인수 | 비고 |
+### 메소드
+| 이름 | 반환 | 인수 | 비고 |
 | :-: | :-: | :- | :- |
 | ReadValue | `T` | `<T> : unmanaged`, `int` | `offset`부터 데이터를 읽습니다 |
 | WriteValue | `T` | `<T> : unmanaged`, `int`, `T` | `offset`위치에 데이터를 씁니다 |

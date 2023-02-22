@@ -12,3 +12,7 @@
 
 ### 3. [9SuperComicLib.XPatch](https://github.com/ekfvoddl3536/0SuperComicLibs/tree/master/9SuperComicLib.XPatch)
 함수의 흐름을 조작하기 위해서 만들어졌습니다.  
+
+
+## SuperComicLib.CodeContracts `Attributes`
+[API Docs (en-us)](https://github.com/ekfvoddl3536/0SuperComicLibs/blob/master/documents/en-us/SuperComicLib.CodeContracts_attributes.md)
